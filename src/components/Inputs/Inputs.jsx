@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import './inputs.css'
 
 function Inputs({ inputTitulo, setInputTitulo, inputTexto, setInputTexto }) {
@@ -10,7 +10,8 @@ function Inputs({ inputTitulo, setInputTitulo, inputTexto, setInputTexto }) {
         <p className='titulo'>Título</p>
         <textarea 
         type="text" 
-        value={inputTitulo} 
+        // value={inputTitulo}
+        defaultValue={inputTituloRef.current}
         onChange={(e) => setInputTitulo(e.target.value)}/>
       </div>
 

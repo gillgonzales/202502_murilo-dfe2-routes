@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
@@ -11,8 +11,12 @@ function App() {
     return tarefasAntigas ? JSON.parse(tarefasAntigas) : []; 
   });
 
-  const [inputTitulo, setInputTitulo] = useState('');
-  const [inputTexto, setInputTexto] = useState('');
+  // const [inputTitulo, setInputTitulo] = useState('');
+  // const [inputTexto, setInputTexto] = useState('');
+
+  const inputTituloRef = useRef('');
+  const inputTextoRef = useRef('');
+
   const [editId, setEditId] = useState(null);
 
   const adicionarTarefa = () => {
