@@ -1,0 +1,19 @@
+#root {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+h1 {
+  margin-bottom: 0;
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+.cardList {
+  background-color: aquamarine;
+}
