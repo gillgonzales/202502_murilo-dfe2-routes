@@ -1,7 +1,7 @@
 import React, { useRef } from 'react'
 import './inputs.css'
 
-function Inputs({ inputTitulo, setInputTitulo, inputTexto, setInputTexto }) {
+const Inputs = React.forwardRef(({ inputTitulo, setInputTitulo, inputTexto, setInputTexto }, ref) => {
   return (
     <>
     <div className='cardInputs'>
@@ -10,8 +10,8 @@ function Inputs({ inputTitulo, setInputTitulo, inputTexto, setInputTexto }) {
         <p className='titulo'>Título</p>
         <textarea 
         type="text" 
-        // value={inputTitulo}
-        defaultValue={inputTituloRef.current}
+        ref={ref}
+        value={inputTitulo}
         onChange={(e) => setInputTitulo(e.target.value)}/>
       </div>
 
@@ -25,7 +25,7 @@ function Inputs({ inputTitulo, setInputTitulo, inputTexto, setInputTexto }) {
 
       </div>
       </>
-  )
-}
+  );
+});
 
 export default Inputs

@@ -11,16 +11,13 @@ function App() {
     return tarefasAntigas ? JSON.parse(tarefasAntigas) : []; 
   });
 
-  // const [inputTitulo, setInputTitulo] = useState('');
-  // const [inputTexto, setInputTexto] = useState('');
-
-  const inputTituloRef = useRef('');
-  const inputTextoRef = useRef('');
-
+  const [inputTitulo, setInputTitulo] = useState('');
+  const [inputTexto, setInputTexto] = useState('');
   const [editId, setEditId] = useState(null);
+  const tituloInputRef = useRef(null);
+
 
   const adicionarTarefa = () => {
-
     if(!inputTitulo || !inputTexto){
       alert("Uma nova tarefa somente pode ser cadastrada após o preenchimento dos campos TÍTULO e TEXTO.");
       return;
@@ -35,7 +32,7 @@ function App() {
       
       setTarefas([...tarefas, novaTarefa])
       setInputTitulo('')
-      setInputTexto('');
+      setInputTexto('')
     }
   };
 
@@ -49,6 +46,12 @@ function App() {
     setInputTexto(tarefa.texto),
     setEditId(tarefa.id)
   }
+
+  useEffect(() => {
+    if(editId && tituloInputRef.current) {
+      tituloInputRef.current.focus();
+    }
+  }, [editId])
 
   const salvarEdicao = () => {
     if(!inputTitulo || !inputTexto){

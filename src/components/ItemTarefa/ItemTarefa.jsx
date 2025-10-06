@@ -7,25 +7,25 @@ import './googleIcons.css'
     const [novoStep, setNovoStep] = useState('');
     const stepInputRef = useRef(null);
 
-    useEffect(() => {
+    const salvarStep = () => {
+      if(!novoStep) return;
+      
+      onAddStep(novoStep);
+      setNovoStep('')
+      setMostraInput(false) //fecha input ao salvar adição de step
+      
+      console.log()
+    }
+    
+    const abrirInput = () => {
+      setMostraInput(true); //abre input ao clicar no +
+    };
+    
+    useEffect(() => { //focar no input sempre que ele estiver visivel
       if(mostraInput && stepInputRef.current) {
         stepInputRef.current.focus()
       }
     }, [mostraInput])
-
-    const salvarStep = () => {
-      if(!novoStep) return;
-
-      onAddStep(novoStep);
-      setNovoStep('')
-      setMostraInput(false)
-
-      console.log()
-    }
-
-    const abrirInput = () => {
-      setMostraInput(true);
-    };
 
       return (
         <div className='cardList'>
