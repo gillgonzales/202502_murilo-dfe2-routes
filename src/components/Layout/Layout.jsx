@@ -1,0 +1,32 @@
+import React from 'react'
+import { Outlet, Link } from 'react-router-dom'
+import './Layout.css'
+
+function Layout() {
+  return (
+    <>
+    
+        <header className='header'>
+            <h1>DFE2 | React ToDoList / Routes</h1>
+            <nav>
+                <Link to="/">Tarefas</Link>
+                <Link to="/sobre">Sobre</Link>
+                <Link to="/ajuda">Ajuda</Link>
+            </nav>
+        </header>
+
+        <main>
+            <Outlet />
+        </main>
+
+        <footer>
+            <p>Footer geral da página</p>
+            <p>Murilo Silveira | DFE2</p>
+            <p>TSI | IFSUL Câmpus Pelotas</p>
+        </footer>
+
+    </>
+  )
+}
+
+export default Layout
