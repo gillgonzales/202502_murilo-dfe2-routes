@@ -10,8 +10,8 @@ function Layout() {
             <h1>DFE2 | React ToDoList / Routes</h1>
             <nav>
                 <Link to="/">Tarefas</Link>
-                <Link to="/sobre">Sobre</Link>
-                <Link to="/ajuda">Ajuda</Link>
+                <Link to="/login">Login</Link>
+                <Link to="/registro">Registro</Link>
             </nav>
         </header>
 
