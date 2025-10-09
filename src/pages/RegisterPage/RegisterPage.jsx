@@ -1,16 +1,35 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
+import Inputs from '../../components/Inputs/Inputs';
+import '../LoginPage/LoginPage.css'
+import Botao from '../../components/btn/Botao.jsx';
 
-const RegisterPage = () => {
+const LoginPage = () => {
+
+  const [inputUser, setInputUser] = useState('');
+  const [inputSenha, setInputSenha] = useState('');
+
   return (
     <div>
-      <h2>Registre uma conta</h2>
-      
-      <div className='cardRegister'>
-        card
+      <div className='cardLogin'>
+        <h1>REGISTRE-SE</h1>
+        <div>
+          <Inputs
+            type="register"
+            inputUser={inputUser}
+            setInputUser={setInputUser}
+            inputSenha={inputSenha}
+            setInputSenha={setInputSenha}
+            titulo1={'Usuário'}
+            titulo2={'Senha'}
+            titulo3={'Email'}
+          />
+        </div>
+
+        <Botao texto={'Registrar'}/>
       </div>
 
-      </div>
+    </div>
   );
 };
 
-export default RegisterPage
+export default LoginPage;

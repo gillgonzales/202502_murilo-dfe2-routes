@@ -119,6 +119,8 @@ function ToDoListPage() {
         inputTexto={inputTexto}
         setInputTexto={setInputTexto}
         ref={tituloInputRef}
+        titulo1={'Título'}
+        titulo2={'Texto'}
       />
 
       <div>
