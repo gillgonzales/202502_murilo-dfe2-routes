@@ -3,10 +3,11 @@ import Inputs from '../../components/Inputs/Inputs';
 import '../LoginPage/LoginPage.css'
 import Botao from '../../components/btn/Botao.jsx';
 
-const LoginPage = () => {
+const RegisterPage = () => {
 
   const [inputUser, setInputUser] = useState('');
   const [inputSenha, setInputSenha] = useState('');
+  const [inputEmail, setInputEmail] = useState('');
 
   return (
     <div>
@@ -19,6 +20,8 @@ const LoginPage = () => {
             setInputUser={setInputUser}
             inputSenha={inputSenha}
             setInputSenha={setInputSenha}
+            inputEmail={inputEmail}
+            setInputEmail={setInputEmail}
             titulo1={'Usuário'}
             titulo2={'Senha'}
             titulo3={'Email'}
@@ -32,4 +35,4 @@ const LoginPage = () => {
   );
 };
 
-export default LoginPage;
+export default RegisterPage;
