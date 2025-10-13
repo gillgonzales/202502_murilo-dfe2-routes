@@ -2,10 +2,11 @@ import React from 'react'
 import { Outlet, Link } from 'react-router-dom'
 import './Layout.css'
 
+const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado') || []);
+
 function Layout() {
   return (
     <>
-    
         <header className='header'>
             <h1>DFE2 | React ToDoList / Routes</h1>
             <nav>

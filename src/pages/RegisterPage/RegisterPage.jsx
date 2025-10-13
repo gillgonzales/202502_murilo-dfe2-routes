@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
 import Inputs from '../../components/Inputs/Inputs';
 import '../LoginPage/LoginPage.css'
 import Botao from '../../components/btn/Botao.jsx';
@@ -7,10 +8,14 @@ const RegisterPage = () => {
   const [inputUser, setInputUser] = useState('');
   const [inputSenha, setInputSenha] = useState('');
   const [inputEmail, setInputEmail] = useState('');
+  const navigate = useNavigate();
 
   const registro = () => {
+    if(!inputEmail || !inputUser || !inputSenha){
+      alert("Preencha todos os campos de registro corretamente.");
+      return; }
 
-    const usuariosExistentes = JSON.parse(localStorage.getItem('usuarios') || []);
+    const usuariosExistentes = JSON.parse(localStorage.getItem('usuarios') || '[]');
     
     const duplicado = usuariosExistentes.find((user) => user.email == inputEmail || user.usuario == inputUser);
     
@@ -30,7 +35,7 @@ const RegisterPage = () => {
     localStorage.setItem('usuarios', JSON.stringify(usuariosAtualizados))
     alert('Usuário cadastrado com sucesso!');
 
-    Navigate('/login');
+    navigate('/login');
   }
 
   return (
@@ -52,7 +57,7 @@ const RegisterPage = () => {
           />
         </div>
 
-        <Botao texto={'Registrar'}/>
+        <Botao onClick={registro} texto={'Registrar'}/>
       </div>
 
     </div>

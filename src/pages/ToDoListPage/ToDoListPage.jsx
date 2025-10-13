@@ -13,7 +13,7 @@ function ToDoListPage() {
   const [inputTexto, setInputTexto] = useState('');
   const [editId, setEditId] = useState(null);
   const tituloInputRef = useRef(null);
-
+  const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado') || []);
 
   const adicionarTarefa = () => {
     if(!inputTitulo || !inputTexto){
@@ -111,6 +111,7 @@ function ToDoListPage() {
 
   return (
     <>
+      <p>Bem-vindo, <b>{usuarioLogado.usuario}</b>!</p>
       <p>Crie e organize suas tarefas!</p>
 
       <Inputs

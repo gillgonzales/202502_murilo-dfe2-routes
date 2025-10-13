@@ -19,8 +19,9 @@ const LoginPage = () => {
 
     if(usuarioEncontrado) {
       alert(`Você fez login com SUCESSO! Bem-vindo, ${usuarioEncontrado.usuario}!`);
+      localStorage.setItem('usuarioLogado', JSON.stringify(usuarioEncontrado))
       navigate('/');
-
+      
     } else {
         alert("Usuário ou senha inválido.")
         return; }

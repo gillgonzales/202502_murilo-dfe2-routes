@@ -9,7 +9,11 @@ const Inputs = React.forwardRef((
     inputTitulo, setInputTitulo, inputTexto, setInputTexto,
 
     // props para login
-    inputUser, setInputUser, inputSenha, setInputSenha
+    inputUser, setInputUser, inputSenha, setInputSenha,
+
+    //props para register
+    inputEmail, setInputEmail
+
   }, ref) => {
 
   if (type === 'login') {
@@ -46,8 +50,8 @@ const Inputs = React.forwardRef((
           <input 
             type="text" 
             ref={ref}
-            value={inputUser}
-            onChange={(e) => setInputUser(e.target.value)}
+            value={inputEmail}
+            onChange={(e) => setInputEmail(e.target.value)}
             placeholder={'seuemail@exemplo.com'}
           />
         </div>
