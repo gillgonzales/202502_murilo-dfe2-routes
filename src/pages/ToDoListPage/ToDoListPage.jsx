@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './ToDoListPage.css'
-import ToDoList from '../../components/toDoList/ToDoList'
+import ToDoList from '../../components/toDoList/toDoList'
 import Inputs from '../../components/Inputs/Inputs'
 
 function ToDoListPage() {
@@ -111,7 +111,7 @@ function ToDoListPage() {
 
   return (
     <>
-      <p>Bem-vindo, <b>{usuarioLogado.usuario}</b>!</p>
+      <p className='msgBemvindo'>Bem-vindo, <b>{usuarioLogado.usuario}</b>!</p>
       <p>Crie e organize suas tarefas!</p>
 
       <Inputs

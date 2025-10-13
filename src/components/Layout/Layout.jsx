@@ -13,6 +13,7 @@ function Layout() {
                 <Link to="/">Tarefas</Link>
                 <Link to="/login">Login</Link>
                 <Link to="/registro">Registro</Link>
+                <Link to={`perfil/${usuarioLogado.usuario}`}>Perfil</Link>
             </nav>
         </header>
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './inputs.css';
 
 const Inputs = React.forwardRef((
@@ -15,6 +15,12 @@ const Inputs = React.forwardRef((
     inputEmail, setInputEmail
 
   }, ref) => {
+
+  const [visualizarSenha, setVisualizarSenha] = useState(false);
+  
+  const toggleVisualizarSenha = () => {
+    setVisualizarSenha((estadoAtual) => !estadoAtual);
+  }
 
   if (type === 'login') {
     return (
@@ -73,6 +79,42 @@ const Inputs = React.forwardRef((
             onChange={(e) => setInputSenha(e.target.value)}
             placeholder={titulo2}
           />
+        </div>
+      </div>
+    );
+  }
+
+  if (type === 'perfil') {
+    return (
+      <div className='cardInputs'>
+        <div>
+          <p className='titulo'>{titulo3}</p>
+          <input 
+            type="text" 
+            ref={ref}
+            value={inputEmail}
+            disabled
+          />
+        </div>
+        <div>
+          <p className='titulo'>{titulo1}</p>
+          <input 
+            type="text" 
+            value={inputUser}
+            disabled
+          />
+        </div>
+        <div>
+          <p className='titulo'>{titulo2}</p>
+          <input
+            type={visualizarSenha ? "text" : "password"}
+            value={inputSenha}
+            disabled
+          />
+
+          <span className='material-icons iconVisuSenha' onClick={toggleVisualizarSenha}>
+            {visualizarSenha ? 'visibility' : 'visibility_off'}
+            </span>
         </div>
       </div>
     );
