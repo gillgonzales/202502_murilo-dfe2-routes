@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import './App.css'
 import Layout from './components/Layout/Layout'
-import ToDoListPage from './pages/toDoListPage/toDoListPage'
+import ToDoListPage from './pages/ToDoListPage/ToDoListPage'
 import LoginPage from './pages/LoginPage/LoginPage'
 import RegisterPage from './pages/RegisterPage/RegisterPage'
 import PerfilPage from './pages/PerfilPage/PerfilPage'

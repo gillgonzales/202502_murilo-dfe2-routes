@@ -1,6 +1,6 @@
 import React from 'react'
 import ItemTarefa from '../ItemTarefa/ItemTarefa';
-import './ToDoList.css'
+import './toDoList.css'
 
 function ToDoList({ tarefas, removerTarefa, editarTarefa, addStep, removeStep }) {
   return (

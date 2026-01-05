@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './inputs.css';
+import './Inputs.css';
 
 const Inputs = React.forwardRef((
   {

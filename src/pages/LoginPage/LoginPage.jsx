@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Inputs from '../../components/Inputs/Inputs';
 import './LoginPage.css'
 import usuariosJSON from '../../usuarios.json'
-import Botao from '../../components/btn/botao';
+import Botao from '../../components/btn/Botao';
 
 const LoginPage = () => {
   const [inputUser, setInputUser] = useState('');
